@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rice Mill Home</title>
+<style>
+  :root {
+    --bg: #f3f1e8;
+    --ink: #1f2a1c;
+    --muted: #5d6657;
+    --green: #2f5d34;
+    --gold: #c99a2e;
+    --card: #ffffff;
+    --line: #d9d5c3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161c14;
+      --ink: #eef0e6;
+      --muted: #a4ac9b;
+      --green: #8cc58f;
+      --gold: #e0b653;
+      --card: #202a1d;
+      --line: #35412f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Roboto, "Noto Sans Tamil", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+  }
+  main { width: 100%; max-width: 560px; padding: 36px 20px 48px; }
+  h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: .2px; }
+  .sub { margin: 0 0 28px; color: var(--muted); }
+  .bar { height: 5px; width: 64px; background: var(--gold); border-radius: 3px; margin-bottom: 18px; }
+  nav { display: grid; gap: 14px; }
+  a.link {
+    display: block;
+    padding: 20px 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 8px solid var(--green);
+    border-radius: 6px;
+    color: inherit;
+    text-decoration: none;
+  }
+  a.link:hover { border-left-color: var(--gold); }
+  a.link:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  a.link strong { display: block; font-size: 1.2rem; margin-bottom: 4px; }
+  a.link span { color: var(--muted); font-size: .95rem; }
+  a.link.off { opacity: .55; pointer-events: none; border-left-color: var(--line); }
+  .note { margin-top: 24px; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"></div>
+  <h1>Rice Mill</h1>
+  <p class="sub">Choose what you want to open.</p>
+
+  <nav>
+    <a class="link" id="paddy" href="">
+      <strong>Paddy received entry</strong>
+      <span>Record paddy received at the mill</span>
+    </a>
+    <a class="link" id="godown" href="">
+      <strong>Rice sent to godowns</strong>
+      <span>Record rice sent to godowns</span>
+    </a>
+    <a class="link" id="selling" href="">
+      <strong>Items selling register</strong>
+      <span>Record items sold</span>
+    </a>
+  </nav>
+
+  <p class="note" id="note" hidden>Links shown dimmed are not set yet. Add their web addresses in the LINKS section of this file.</p>
+</main>
+
+<script>
+  // ===== LINKS: paste the full web address of each page between the quotes =====
+  var LINKS = {
+    paddy:   "",   // Paddy received entry page
+    godown:  "https://docs.google.com/forms/d/e/1FAIpQLSdVfuQ_5zYsQVb0BMeG1fzZZWuJffP0Kjs-CiZwcYkTVNTwTw/viewform",   // Rice sent to godowns page
+    selling: "https://docs.google.com/forms/d/e/1FAIpQLScvgNp_lhxmb9mi8c9tG-ipEsGuzVQGcA2klvq1vtZdEA0LyQ/viewform"    // Items selling register page
+  };
+  // =============================================================================
+
+  var missing = false;
+  Object.keys(LINKS).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (LINKS[id]) {
+      el.href = LINKS[id];
+    } else {
+      el.classList.add("off");
+      missing = true;
+    }
+  });
+  if (missing) document.getElementById("note").hidden = false;
+</script>
+</body>
+</html>
